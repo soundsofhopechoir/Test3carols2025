@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAROLS 2025 - Sounds Of Hope Choir</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #004d26; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; text-align: center; }
+        .card { background: white; color: #333; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); max-width: 500px; width: 100%; }
+        h1 { color: #d42426; margin-bottom: 5px; font-size: 24px; }
+        .welcome-note { font-style: italic; color: #555; margin-bottom: 15px; font-weight: bold; }
+        #timer { background: #d42426; color: white; padding: 15px; border-radius: 8px; font-weight: bold; margin-bottom: 20px; font-size: 20px; border: 2px solid #b31e20; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 16px; }
+        button { background-color: #d42426; color: white; border: none; padding: 15px; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; width: 100%; margin-top: 10px; transition: 0.3s; }
+        button:hover { background-color: #a01a1c; }
+        #serviceContent { display: none; }
+        .scanned-image { width: 100%; border-radius: 10px; margin-top: 20px; border: 2px solid #ddd; }
+        .save-btn { background-color: #004d26; margin-top: 20px; text-decoration: none; display: block; color: white; padding: 12px; border-radius: 5px; font-size: 14px; font-weight: bold; }
+        .event-info { font-size: 14px; color: #444; margin-top: 10px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+    <div id="loginForm" class="card">
+        <h1>Welcome to Our<br>CAROLS 2025!</h1>
+        <p class="welcome-note">Sounds Of Hope Choir (Mackay Youth Ministry)</p>
+        
+        <div id="timer">Calculating time...</div>
+
+        <form id="accessForm">
+            <input type="text" id="userName" placeholder="Enter Your Full Name" required>
+            <input type="tel" id="userPhone" placeholder="Enter Your Phone Number" required>
+            <button type="submit">Access Order of Service</button>
+        </form>
+        
+        <div class="event-info">
+            <strong>Location:</strong> Martyrs Church Nateete<br>
+            <strong>Date:</strong> Friday 19th Dec, 2025
+        </div>
+    </div>
+
+    <div id="serviceContent" class="card">
+        <h2 id="personalGreeting" style="color: #d42426; margin: 0;"></h2>
+        <p style="margin-top: 5px; font-weight: bold; color: #004d26;">Order of Service</p>
+        <hr>
+        
+        <img src="flyer.jpg" alt="Scanned Order of Service" class="scanned-image">
+        
+        <a href="flyer.jpg" download="Carols_2025_Order_of_Service" class="save-btn">?? Save to My Phone</a>
+        
+        <div class="event-info" style="border-top: 1px solid #eee; padding-top: 10px;">
+            Directed by: Ssekandi Fred<br>
+            Organist: Mubiru David Noah
+        </div>
+    </div>
+
+    <script>
+        // SET THE COUNTDOWN DATE: Dec 19, 2025 at 17:30 (5:30 PM)
+        const targetDate = new Date("Dec 19, 2025 17:30:00").getTime();
+
+        const updateTimer = setInterval(function() {
+            const now = new Date().getTime();
+            const timeLeft = targetDate - now;
+
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+            if (timeLeft < 0) {
+                clearInterval(updateTimer);
+                document.getElementById("timer").innerHTML = "THE CAROLS HAVE BEGUN!";
+            } else {
+                document.getElementById("timer").innerHTML = 
+                    days + "d " + hours + "h " + minutes + "m " + seconds + "s Remaining";
+            }
+        }, 1000);
+
+        // FORM HANDLING
+        document.getElementById('accessForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('userName').value;
+            
+            // Hide login and show service
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('serviceContent').style.display = 'block';
+            document.getElementById('personalGreeting').innerText = "Welcome, " + name + "!";
+        });
+    </script>
+</body>
+</html>
